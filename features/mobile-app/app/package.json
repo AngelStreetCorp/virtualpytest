@@ -15,7 +15,7 @@
     "@capacitor/core": "7.6.9"
   },
   "devDependencies": {
-    "@capacitor/cli": "7.6.9",
+    "@capacitor/cli": "9.2.0",
     "typescript": "5.2.2"
   }
 }
