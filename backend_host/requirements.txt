@@ -96,6 +96,7 @@ selenium>=4.15.0  # Web automation
 playwright>=1.40.0  # Modern web automation framework
 nest-asyncio>=1.5.0  # Allow sync Playwright in async contexts
 browser-use>=0.1.0  # Browser automation
+starlette>=1.0.1  # CVE-2026-48710 (Host header bypass); pulled in by mcp / fastapi / browser-use
 
 # Network speed monitoring
 speedtest-cli>=2.1.3

@@ -6,6 +6,24 @@
 
 ### Bug fixes
 
+## build 90258.1 — 2026-12-14 (security hotfix)
+
+### Security
+
+- **Starlette raised to 1.0.1 or later (CVE-2026-48710)** — Starlette before 1.0.1 builds `request.url` from an unchecked `Host` header, so an access check based on the request path can be bypassed (CVSS 6.5, [GHSA-86qp-5c8j-p5mr](https://github.com/advisories/GHSA-86qp-5c8j-p5mr)). VirtualPyTest serves its server and hosts with Flask, so no request goes through Starlette and no access check of the platform relies on it; Starlette is only installed as a dependency of the `mcp`, `fastapi` and `browser-use` packages. The server and host requirements now ask for `starlette>=1.0.1`. In plain words: the flagged library is updated, and it was never on a path an outside request could reach
+
+### Upgrade
+
+**Compared with** `main-hotfix-2026.10.27-90258` → `main-hotfix-2026.12.14-90258.1` (only this change).
+
+**Database** — no migration.
+
+**Settings** — no new key.
+
+**Dependencies** — `starlette>=1.0.1` (also moves `fastapi` and `sse-starlette` to versions that accept it). Run `pip install -r backend_server/requirements.txt` on the server and `pip install -r backend_host/requirements.txt` on each host, in their virtual environment.
+
+**Services** — restart `vpt-server` and `vpt-host` after the install.
+
 ## build 90258 — 2026-10-27
 
 ### Bug fixes
