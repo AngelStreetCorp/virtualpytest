@@ -265,7 +265,7 @@ def test_status_reports_the_drone_network_and_fresh_video(client, monkeypatch, t
     import os as _os
     old = (tmp_path / "output.m3u8")
     _os.utime(old, (1, 1))
-    monkeypatch.setattr(host_drone_routes, "_active_wifi_ssid", lambda: "SFR_0A68")
+    monkeypatch.setattr(host_drone_routes, "_active_wifi_ssid", lambda: "HOME_WIFI")
     body = client.post("/host/drone/tello/status", json={"device_id": "device3"}).get_json()
     assert body["associated"] is False
     assert body["video_live"] is False

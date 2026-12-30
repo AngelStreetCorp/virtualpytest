@@ -21,7 +21,7 @@ A newly installed VPT host on a Debian 13 desktop image (Lenovo
 ~10 minutes after boot on every fresh start:
 
 - `ssh vpt-lenovo1` → `Network is unreachable` on `<gateway-ip>:2226`
-  (SFR gateway port forward to `192.168.x.26:22`)
+  (home gateway port forward to `192.168.x.26:22`)
 - From `vpt-nipogi` on the same LAN: `ping 192.168.x.26` → 100% loss,
   ARP entry becomes `FAILED` / `STALE`
 - After some minutes, the host reappears with a fresh `last_seen` —
@@ -76,7 +76,7 @@ Two layers, applied together on `vpt-lenovo1` (2026-10-15):
    - `apt-get autoremove --purge -y`.
    - `NetworkManager` and `ModemManager` were left in place (the
      Wi-Fi watchdog in `backend_host/scripts/wifi_watchdog.sh`
-     and the `sfr` gateway logic use `nmcli`).
+     and the home gateway logic use `nmcli`).
    - **If a VNC console is wanted later** (the case on `vpt-lenovo1`):
      install `xfce4 xfce4-goodies` (~280 MB) — the DE the noVNC tile
      needs. Xfce's own power manager is set to *never* suspend via

@@ -151,7 +151,7 @@ manifest proves nothing, which is the trap that let this rot in the first place)
 | **BFM2** (CloudFront, no UA needed) | **PASS** — chosen |
 | Europe 1 TV (Paradise-91/ParaTV) | PASS — rejected, same fragile family that just died |
 | Africa 24 English | PASS — rejected, duplicates a channel already on the host |
-| BFM TV via `ncdn-live-bfm.pfd.sfr.net` | FAIL 404 (the UA problem above) |
+| BFM TV via `<operator-cdn>` | FAIL 404 (the UA problem above) |
 | BFM Business (nextradiotv) | PASS |
 | RMC Découverte | FAIL 403 |
 
